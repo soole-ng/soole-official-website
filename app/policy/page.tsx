@@ -80,7 +80,7 @@ const PolicyHub = () => {
             >
               info@soole.ng
             </a>{' '}
-            or on 07032220043, seven days a week between 8am and 10pm.
+            or on +2349162909800, seven days a week between 8am and 10pm.
           </p>
         </section>
       </div>

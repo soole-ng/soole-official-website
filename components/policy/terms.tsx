@@ -236,7 +236,7 @@ export const termsData: TermsData = {
         },
         {
             heading: "17. Contact",
-            content: `Soole Technologies, No 5 Victory Close, Dawaki, Abuja FCT. Email info@soole.ng, or call 07032220043 between 8am and 10pm, seven days a week.`
+            content: `Soole Technologies, No 5 Victory Close, Dawaki, Abuja FCT. Email info@soole.ng, or call +2349162909800 between 8am and 10pm, seven days a week.`
         }
     ]
 };

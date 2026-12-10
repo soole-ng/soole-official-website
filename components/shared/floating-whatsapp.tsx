@@ -3,7 +3,7 @@ import React from 'react';
 import { Icons } from './icons';
 
 const FloatingWhatsApp = () => {
-  const phoneNumber = "07032220043";
+  const phoneNumber = "+2349162909800";
   const message = "Hello! I'm interested in learning more about Soole.";
   
   const handleWhatsAppClick = () => {
