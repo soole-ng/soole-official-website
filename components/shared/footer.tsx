@@ -66,7 +66,9 @@ export default function Footer({
                   className="mt-6 flex flex-row gap-4 flex-wrap justify-start"
                 >
                   <a
-                    href="#"
+                    href="https://apps.apple.com/ng/app/soole-ng/id6796917558"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="rounded-[12px] flex gap-2 items-center py-1.5 px-3 md:px-4 md:py-2 border-[#E5E7EB] border bg-black cursor-pointer transition-all duration-300 hover:bg-neutral-900 active:scale-95"
                   >
                     <Icons.appleIcon className="size-4 md:size-8" />

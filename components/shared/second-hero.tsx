@@ -168,7 +168,9 @@ const SecondHero = ({backgroundImage, mainText, subText, isOrganization = false}
              ) : (
                <>
                         <motion.a 
-                          href="#"
+                          href="https://apps.apple.com/ng/app/soole-ng/id6796917558"
+              target="_blank"
+              rel="noopener noreferrer"
                           className="rounded-[12px] flex gap-2 items-center py-1.5 px-3 md:px-4 md:py-2 border-[#E5E7EB] border bg-black cursor-pointer"
                           variants={buttonVariants}
                           whileHover="hover"
