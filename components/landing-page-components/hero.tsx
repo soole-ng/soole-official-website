@@ -58,19 +58,19 @@ const Hero = () => {
                 Download the Soole App
               </h4>
               <div className="inline-flex flex-col items-stretch gap-3 w-fit self-center md:self-start mx-auto md:mx-0">
-                <div className="flex flex-row justify-center md:justify-start gap-4">
+                <div className="flex flex-row justify-center md:justify-start gap-3 md:gap-4">
                   <a
                     href="https://apps.apple.com/ng/app/soole-ng/id6796917558"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-[12px] flex gap-2 items-center py-1.5 px-3 md:px-4 md:py-2 border-[#E5E7EB] border bg-black cursor-pointer transition-all duration-300 hover:bg-neutral-900 active:scale-95"
+                    className="rounded-[12px] flex gap-2 items-center py-2 px-3 md:px-4 border-[#E5E7EB] border bg-black cursor-pointer transition-all duration-300 hover:bg-neutral-900 active:scale-95"
                   >
-                    <Icons.appleIcon className="size-4 md:size-8" />
+                    <Icons.appleIcon className="size-7 md:size-8" />
                     <div className="text-start">
-                      <span className="block font-light text-[8px] md:text-xs text-white leading-tight">
+                      <span className="block font-light text-[10px] md:text-xs text-white leading-tight">
                         Download on the
                       </span>
-                      <span className="block font-semibold text-[11px] md:text-[14px] text-white leading-tight">
+                      <span className="block font-semibold text-[14px] text-white leading-tight">
                         App Store
                       </span>
                     </div>
@@ -80,14 +80,14 @@ const Hero = () => {
                     href="https://play.google.com/store/apps/details?id=ng.soole.soole_app&pcampaignid=web_share"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-[12px] flex gap-2 items-center py-1.5 px-3 md:px-4 md:py-2 border-[#E5E7EB] border bg-black cursor-pointer transition-all duration-300 hover:bg-neutral-900 active:scale-95"
+                    className="rounded-[12px] flex gap-2 items-center py-2 px-3 md:px-4 border-[#E5E7EB] border bg-black cursor-pointer transition-all duration-300 hover:bg-neutral-900 active:scale-95"
                   >
-                    <Icons.playstore className="size-4 md:size-8" />
+                    <Icons.playstore className="size-7 md:size-8" />
                     <div className="text-start">
-                      <span className="block font-light text-[8px] md:text-xs text-white leading-tight">
+                      <span className="block font-light text-[10px] md:text-xs text-white leading-tight">
                         GET IT ON
                       </span>
-                      <span className="block font-semibold text-[11px] md:text-[14px] text-white leading-tight">
+                      <span className="block font-semibold text-[14px] text-white leading-tight">
                         Google Play
                       </span>
                     </div>

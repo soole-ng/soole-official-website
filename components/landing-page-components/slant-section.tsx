@@ -90,24 +90,24 @@ const SlantPhoneSection = ({backgroundColor = "#0C1316", textColor = "#F9FFEB"} 
             now and ride smarter.
           </motion.p>
           <motion.div 
-            className="flex flex-row justify-center lg:justify-start gap-4 mt-4 "
+            className="flex flex-row justify-center lg:justify-start gap-3 md:gap-4 mt-4 "
             variants={textVariants}
           >
             <motion.a 
               href="https://apps.apple.com/ng/app/soole-ng/id6796917558"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-[12px] flex gap-2 items-center py-1.5 px-3 md:px-4 md:py-2 border-[#E5E7EB] border bg-black cursor-pointer transition-all duration-300 hover:bg-gray-900"
+              className="rounded-[12px] flex gap-2 items-center py-2 px-3 md:px-4 border-[#E5E7EB] border bg-black cursor-pointer transition-all duration-300 hover:bg-gray-900"
               variants={buttonVariants}
               whileHover="hover"
               whileTap={{ scale: 0.95 }}
             >
-              <Icons.appleIcon className="size-4 md:size-8" />
+              <Icons.appleIcon className="size-7 md:size-8" />
               <div className="text-start">
-                <h2 className="font-light text-[8px] md:text-xs text-white leading-tight">
+                <h2 className="font-light text-[10px] md:text-xs text-white leading-tight">
                   Download on the
                 </h2>
-                <p className="font-semibold text-[11px] md:text-[14px] text-white leading-tight">
+                <p className="font-semibold text-[14px] text-white leading-tight">
                   App Store
                 </p>
               </div>
@@ -117,17 +117,17 @@ const SlantPhoneSection = ({backgroundColor = "#0C1316", textColor = "#F9FFEB"} 
               href="https://play.google.com/store/apps/details?id=ng.soole.soole_app&pcampaignid=web_share"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-[12px] flex gap-2 items-center w-fit py-1.5 px-3 md:px-4 md:py-2 border-[#E5E7EB] border bg-black cursor-pointer transition-all duration-300 hover:bg-gray-900"
+              className="rounded-[12px] flex gap-2 items-center w-fit py-2 px-3 md:px-4 border-[#E5E7EB] border bg-black cursor-pointer transition-all duration-300 hover:bg-gray-900"
               variants={buttonVariants}
               whileHover="hover"
               whileTap={{ scale: 0.95 }}
             >
-              <Icons.playstore className="size-4 md:size-8" />
+              <Icons.playstore className="size-7 md:size-8" />
               <div className="text-start">
-                <h2 className="font-light text-[8px] md:text-xs text-white leading-tight">
+                <h2 className="font-light text-[10px] md:text-xs text-white leading-tight">
                   GET IT ON
                 </h2>
-                <p className="font-semibold text-[11px] md:text-[14px] text-white leading-tight">
+                <p className="font-semibold text-[14px] text-white leading-tight">
                   Google Play
                 </p>
               </div>
