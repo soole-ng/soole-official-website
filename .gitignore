@@ -39,3 +39,20 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Keys, certificates and signing files
+*.key
+*.p8
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+
+# Operating system and editor files
+Thumbs.db
+desktop.ini
+.idea/
+*.swp
+
+# Logs
+*.log
