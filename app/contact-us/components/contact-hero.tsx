@@ -184,10 +184,10 @@ const ContactHero = () => {
           <Icons.contactPhone className="w-6 h-6 text-black" />
         </motion.div>
         <a
-          href="tel:+2349162909800"
+          href="tel:+2349100760044"
           className="text-black text-sm md:text-base lg:text-lg font-medium hover:underline"
         >
-          +2349162909800
+          +2349100760044
         </a>
       </motion.div>
 

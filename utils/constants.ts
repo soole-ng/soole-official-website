@@ -100,7 +100,7 @@ export const socialLinks: NavLink[] = [
 
 export const contactDetails: ContactItem[] = [
   { type: "location", label: "No 5, Victory Close, Dawaki, Abuja FCT." },
-  { type: "phone", label: "+2349162909800", meta: "7 Days (8am - 10pm)", href: "tel:+2349162909800" },
+  { type: "phone", label: "+2349100760044", meta: "7 Days (8am - 10pm)", href: "tel:+2349100760044" },
   { type: "email", label: "info@soole.ng", href: "mailto:info@soole.ng" },
 ];
 
@@ -215,7 +215,7 @@ export const faqs = [
   },
   {
     "question": "How do I contact Soole support?",
-    "answer": "You can reach our support team by phone or WhatsApp at +2349162909800 (7 days a week, 8am - 10pm), by email at info@soole.ng, or through the in-app support chat."
+    "answer": "You can reach our support team by phone or WhatsApp at +2349100760044 (7 days a week, 8am - 10pm), by email at info@soole.ng, or through the in-app support chat."
   },
   {
     "question": "When does the driver actually receive my money?",
