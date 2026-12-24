@@ -21,6 +21,18 @@ const WHATSAPP_NUMBER = (
 
 type Props = { params: Promise<{ code: string }> };
 
+const pickupOf = (ride: WhatsAppRide) => ride.pickup || `${ride.origin_address}, ${ride.origin_state}`;
+const dropoffOf = (ride: WhatsAppRide) =>
+  ride.dropoff || `${ride.destination_address}, ${ride.destination_state}`;
+
+/** Long place names get a smaller headline, so the price stays on the first screen. */
+function headlineSize(ride: WhatsAppRide) {
+  const longest = Math.max(ride.origin_address.length, ride.destination_address.length + 3);
+  if (longest > 38) return "text-3xl sm:text-4xl";
+  if (longest > 16) return "text-4xl sm:text-5xl";
+  return "text-5xl sm:text-6xl xl:text-7xl";
+}
+
 const seatsText = (count: number) => `${count} ${count === 1 ? "seat" : "seats"}`;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -32,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${ride.origin_address} to ${ride.destination_address}, ${rideDay(ride.departure_date)}`;
   const description =
     ride.state === "verifying" || ride.state === "live"
-      ? `${naira(ride.price)} a seat, ${seatsText(ride.seats_left)} left. ${ride.car}, leaving ${rideTime(ride.departure_date)}.`
+      ? `${naira(ride.price)} a seat, ${seatsText(ride.seats_left)} left. Pickup: ${pickupOf(ride)}, ${rideTime(ride.departure_date)}.`
       : "This journey is no longer taking passengers.";
 
   return {
@@ -89,7 +101,7 @@ function Action({ ride }: { ride: WhatsAppRide }) {
         <h2 className="font-funnel-display text-2xl font-semibold">Driver verified. Book in the app.</h2>
         <p className="mt-2 mb-5 text-[#3B4A41]">
           Search {ride.origin_state} to {ride.destination_state} for {rideDay(ride.departure_date)} and
-          choose {ride.driver_first_name}. Your fare is held safely until you are picked up.
+          choose {ride.driver_first_name}. Your pickup is {pickupOf(ride)}. Your fare is held safely until you are picked up.
         </p>
         <StoreButtons />
       </>
@@ -146,9 +158,7 @@ export default async function RidePage({ params }: Props) {
 
   const open = ride.state === "verifying" || ride.state === "live";
   const facts: [string, string][] = [
-    ["States", `${ride.origin_state} to ${ride.destination_state}`],
     ["Car", [ride.car, ride.car_color].filter(Boolean).join(", ")],
-    ["Driver", ride.driver_first_name],
     ...(open ? ([["Seats left", String(ride.seats_left)]] as [string, string][]) : []),
     ["Luggage", ride.luggage],
     ["Air conditioning", ride.air_conditioning ? "Yes" : "No"],
@@ -158,32 +168,59 @@ export default async function RidePage({ params }: Props) {
   return (
     <main className="bg-[#F9FFEB] text-[#042011]">
       <Navbar whiteBg />
-      <div className="mx-auto max-w-3xl px-5 pt-4 pb-20 sm:px-8">
-        <h1 className="font-funnel-display text-5xl leading-[1.02] font-bold tracking-tight break-words sm:text-7xl">
-          {ride.origin_address}
-          <span className="block text-[#1D754C]">to {ride.destination_address}</span>
-        </h1>
-        <p className="mt-4 text-lg text-[#3B4A41]">
-          {rideDay(ride.departure_date)}, {rideTime(ride.departure_date)}
-        </p>
+      <div className="mx-auto max-w-6xl px-5 pt-4 pb-20 sm:px-8">
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
+          <div>
+            <h1 className={`font-funnel-display leading-[1.02] font-bold tracking-tight break-words ${headlineSize(ride)}`}>
+              {ride.origin_address}
+              <span className="block text-[#1D754C]">to {ride.destination_address}</span>
+            </h1>
+            <p className="mt-4 text-lg text-[#3B4A41]">
+              {rideDay(ride.departure_date)}, {rideTime(ride.departure_date)}
+            </p>
 
-        <p className="mt-6 border-t-2 border-[#042011] pt-5">
-          <span className="font-funnel-display text-4xl font-bold sm:text-5xl">{naira(ride.price)}</span>{" "}
-          <span className="text-lg text-[#3B4A41]">a seat, all fees included</span>
-        </p>
+            <p className="mt-6 border-t-2 border-[#042011] pt-5">
+              <span className="font-funnel-display text-4xl font-bold sm:text-5xl">{naira(ride.price)}</span>{" "}
+              <span className="text-lg text-[#3B4A41]">a seat, all fees included</span>
+            </p>
 
-        <section className="mt-6 border-t border-[#042011]/20 pt-6">
-          <Action ride={ride} />
-        </section>
+            <section className="mt-6 border-t border-[#042011]/20 pt-6">
+              <Action ride={ride} />
+            </section>
+          </div>
 
-        <dl className="mt-10 border-b border-[#042011]/20">
-          {facts.map(([label, value]) => (
-            <div key={label} className="flex justify-between gap-6 border-t border-[#042011]/20 py-3">
-              <dt className="shrink-0 text-[#3B4A41]">{label}</dt>
-              <dd className="text-right font-medium">{value}</dd>
+          <section className="bg-[#254832] p-6 text-[#F9FFEB] sm:p-8" aria-label="Journey details">
+            <div className="flex items-center gap-4">
+              <span
+                aria-hidden="true"
+                className="font-funnel-display flex size-16 shrink-0 items-center justify-center rounded-full bg-[#C9EC7C] text-2xl font-bold text-[#042011]"
+              >
+                {ride.driver_initials || ride.driver_first_name.charAt(0).toUpperCase()}
+              </span>
+              <span>
+                <strong className="font-funnel-display block text-2xl font-semibold">{ride.driver_first_name}</strong>
+                {open && (ride.state === "live" ? "Driver verified" : "Verification in progress")}
+              </span>
             </div>
-          ))}
-        </dl>
+            <dl className="mt-6">
+              {[
+                ["Pickup", pickupOf(ride)],
+                ["Drop-off", dropoffOf(ride)],
+              ].map(([label, value]) => (
+                <div key={label} className="border-t border-[#F9FFEB]/25 py-4">
+                  <dt className="text-[#F9FFEB]/80">{label}</dt>
+                  <dd className="mt-1 text-xl leading-snug font-semibold break-words">{value}</dd>
+                </div>
+              ))}
+              {facts.map(([label, value]) => (
+                <div key={label} className="flex justify-between gap-6 border-t border-[#F9FFEB]/25 py-3">
+                  <dt className="shrink-0 text-[#F9FFEB]/80">{label}</dt>
+                  <dd className="min-w-0 text-right font-medium break-words">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        </div>
 
         {ride.state === "verifying" && (
           <>
