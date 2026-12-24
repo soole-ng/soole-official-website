@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import DarkFeatureContainer from "@/components/landing-page-components/dark-feature-container";
 import FeatureContainer from "@/components/landing-page-components/feature-container";
 import Features from "@/components/landing-page-components/features";
@@ -7,6 +8,12 @@ import SlantPhoneSection from "@/components/landing-page-components/slant-sectio
 import Footer from "@/components/shared/footer";
 import SecondHero from "@/components/shared/second-hero";
 import FloatingWhatsApp from "@/components/shared/floating-whatsapp";
+
+export const metadata: Metadata = {
+  title: "For drivers | Soole",
+  description:
+    "Heading out of town? Offer your empty seats to verified passengers going your way and share the cost.",
+};
 
 export default function Home() {
   return (
